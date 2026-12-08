@@ -1,7 +1,0 @@
-<libosinfo version="0.0.1">
-  <!-- Test fixture derived from the libosinfo osinfo-db schema. -->
-  <device id="http://qemu.org/chipset/x86/q35">
-    <name>qemu-x86-q35</name>
-    <class>chipset</class>
-  </device>
-</libosinfo>
