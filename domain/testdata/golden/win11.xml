@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain type="kvm">
+  <name>win11</name>
+  <uuid>11111111-2222-3333-4444-555555555555</uuid>
+  <title>Microsoft Windows 11</title>
+  <description>Microsoft Windows 11 (http://microsoft.com/win/11) generated from osinfo-db</description>
+  <metadata><libosinfo:libosinfo xmlns:libosinfo="http://libosinfo.org/xmlns/libvirt/domain/1.0"><libosinfo:os id="http://microsoft.com/win/11"/></libosinfo:libosinfo></metadata>
+  <memory unit="MiB">4096</memory>
+  <currentMemory unit="MiB">4096</currentMemory>
+  <vcpu placement="static">2</vcpu>
+  <os firmware="efi">
+    <type arch="x86_64" machine="q35">hvm</type>
+    <firmware>
+      <feature enabled="yes" name="secure-boot"></feature>
+    </firmware>
+    <boot dev="hd"></boot>
+  </os>
+  <features>
+    <acpi></acpi>
+    <apic></apic>
+    <hyperv>
+      <relaxed state="on"></relaxed>
+      <vapic state="on"></vapic>
+      <spinlocks state="on" retries="8191"></spinlocks>
+      <vpindex state="on"></vpindex>
+      <runtime state="on"></runtime>
+      <synic state="on"></synic>
+      <stimer state="on"></stimer>
+      <reset state="on"></reset>
+      <frequencies state="on"></frequencies>
+      <reenlightenment state="on"></reenlightenment>
+      <tlbflush state="on"></tlbflush>
+      <ipi state="on"></ipi>
+    </hyperv>
+    <smm state="on"></smm>
+  </features>
+  <cpu mode="host-passthrough"></cpu>
+  <clock offset="localtime">
+    <timer name="rtc" tickpolicy="catchup"></timer>
+    <timer name="pit" tickpolicy="delay"></timer>
+    <timer name="hpet" present="no"></timer>
+  </clock>
+  <on_poweroff>destroy</on_poweroff>
+  <on_reboot>restart</on_reboot>
+  <on_crash>preserve</on_crash>
+  <devices>
+    <disk type="file" device="disk">
+      <driver name="qemu" type="qcow2"></driver>
+      <source file="/var/lib/libvirt/images/win11.qcow2"></source>
+      <target dev="sda" bus="sata"></target>
+    </disk>
+    <controller type="usb" index="0" model="qemu-xhci"></controller>
+    <interface type="network">
+      <mac address="52:54:00:66:6f:f6"></mac>
+      <source network="default"></source>
+      <model type="e1000e"></model>
+    </interface>
+    <input type="tablet" bus="usb"></input>
+    <tpm model="tpm-crb">
+      <backend type="emulator" version="2.0"></backend>
+    </tpm>
+    <graphics type="spice" autoport="yes" listen="127.0.0.1"></graphics>
+    <sound model="ich9"></sound>
+    <video>
+      <model type="qxl"></model>
+    </video>
+  </devices>
+</domain>

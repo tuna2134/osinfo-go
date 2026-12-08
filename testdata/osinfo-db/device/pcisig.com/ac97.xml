@@ -1,0 +1,7 @@
+<libosinfo version="0.0.1">
+  <!-- Test fixture derived from the libosinfo osinfo-db schema. -->
+  <device id="http://pcisig.com/pci/8086/2415">
+    <name>ac97</name>
+    <class>audio</class>
+  </device>
+</libosinfo>

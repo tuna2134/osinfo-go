@@ -1,0 +1,42 @@
+<libosinfo version="0.0.1">
+  <!-- Test fixture derived from the libosinfo osinfo-db schema. -->
+  <os id="http://fedoraproject.org/fedora/1">
+    <short-id>fedora1</short-id>
+    <name>Fedora Core 1</name>
+    <version>1</version>
+    <vendor>Fedora Project</vendor>
+    <family>linux</family>
+    <distro>fedora</distro>
+    <release-date>2003-11-06</release-date>
+
+    <firmware arch="x86_64" type="efi"/>
+    <eol-date>2004-09-20</eol-date>
+
+    <resources arch="x86_64">
+      <minimum>
+        <n-cpus>1</n-cpus>
+        <cpu>1000000000</cpu>
+        <ram>1073741824</ram>
+        <storage>10737418240</storage>
+      </minimum>
+      <recommended>
+        <cpu>2000000000</cpu>
+        <ram>2147483648</ram>
+        <storage>21474836480</storage>
+      </recommended>
+    </resources>
+
+    <devices>
+      <device id="http://pcisig.com/pci/1b36/0100"/> <!-- qxl -->
+      <device id="http://pcisig.com/pci/8086/2415"/> <!-- ac97 -->
+      <device id="http://pcisig.com/pci/1af4/1050"/> <!-- virtio1.0-gpu -->
+    </devices>
+
+    <media arch="x86_64">
+      <url>https://example.invalid/fedora-1.iso</url>
+      <iso>
+        <volume-id>Fedora Core 1</volume-id>
+      </iso>
+    </media>
+  </os>
+</libosinfo>

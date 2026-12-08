@@ -1,0 +1,33 @@
+<libosinfo version="0.0.1">
+  <!-- Test fixture derived from the libosinfo osinfo-db schema. -->
+  <os id="http://fedoraproject.org/fedora/34">
+    <short-id>fedora34</short-id>
+    <name>Fedora 34</name>
+    <version>34</version>
+    <vendor>Fedora Project</vendor>
+    <family>linux</family>
+    <distro>fedora</distro>
+    <derives-from id="http://fedoraproject.org/fedora/33"/>
+    <release-date>2021-04-27</release-date>
+    <eol-date>2022-06-07</eol-date>
+
+    <!-- x86_64 EFI support is inherited from fedora1. -->
+    <firmware arch="aarch64" type="efi"/>
+
+    <resources arch="all" inherit="true"/>
+
+    <devices>
+      <device id="http://pcisig.com/pci/1af4/1050" supported="false"/> <!-- virtio1.0-gpu -->
+    </devices>
+
+    <media arch="x86_64">
+      <url>https://example.invalid/fedora-34-x86_64.iso</url>
+    </media>
+    <media arch="aarch64">
+      <url>https://example.invalid/fedora-34-aarch64.iso</url>
+    </media>
+    <tree arch="x86_64">
+      <url>https://example.invalid/fedora/34/x86_64/os/</url>
+    </tree>
+  </os>
+</libosinfo>

@@ -1,0 +1,7 @@
+<libosinfo version="0.0.1">
+  <!-- Test fixture derived from the libosinfo osinfo-db schema. -->
+  <device id="http://pcisig.com/pci/1234/1111">
+    <name>vga</name>
+    <class>video</class>
+  </device>
+</libosinfo>

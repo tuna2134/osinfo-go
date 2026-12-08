@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain type="kvm">
+  <name>winxp</name>
+  <uuid>11111111-2222-3333-4444-555555555555</uuid>
+  <title>Microsoft Windows XP</title>
+  <description>Microsoft Windows XP (http://microsoft.com/win/xp) generated from osinfo-db</description>
+  <metadata><libosinfo:libosinfo xmlns:libosinfo="http://libosinfo.org/xmlns/libvirt/domain/1.0"><libosinfo:os id="http://microsoft.com/win/xp"/></libosinfo:libosinfo></metadata>
+  <memory unit="MiB">512</memory>
+  <currentMemory unit="MiB">512</currentMemory>
+  <vcpu placement="static">1</vcpu>
+  <os>
+    <type arch="i686" machine="pc">hvm</type>
+    <boot dev="hd"></boot>
+  </os>
+  <features>
+    <pae></pae>
+    <acpi></acpi>
+    <apic></apic>
+  </features>
+  <cpu mode="host-passthrough"></cpu>
+  <clock offset="localtime">
+    <timer name="rtc" tickpolicy="catchup"></timer>
+    <timer name="pit" tickpolicy="delay"></timer>
+    <timer name="hpet" present="no"></timer>
+  </clock>
+  <on_poweroff>destroy</on_poweroff>
+  <on_reboot>restart</on_reboot>
+  <on_crash>preserve</on_crash>
+  <devices>
+    <disk type="file" device="disk">
+      <driver name="qemu" type="qcow2"></driver>
+      <source file="/var/lib/libvirt/images/winxp.qcow2"></source>
+      <target dev="hda" bus="ide"></target>
+    </disk>
+    <interface type="network">
+      <mac address="52:54:00:66:6f:f6"></mac>
+      <source network="default"></source>
+      <model type="e1000"></model>
+    </interface>
+    <input type="tablet" bus="usb"></input>
+    <graphics type="spice" autoport="yes" listen="127.0.0.1"></graphics>
+    <sound model="ac97"></sound>
+    <video>
+      <model type="vga"></model>
+    </video>
+  </devices>
+</domain>

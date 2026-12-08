@@ -1,0 +1,7 @@
+<libosinfo version="0.0.1">
+  <!-- Test fixture derived from the libosinfo osinfo-db schema. -->
+  <device id="http://pcisig.com/pci/1274/5000">
+    <name>es1370</name>
+    <class>audio</class>
+  </device>
+</libosinfo>

@@ -1,0 +1,30 @@
+<libosinfo version="0.0.1">
+  <!-- Test fixture derived from the libosinfo osinfo-db schema. -->
+  <os id="http://microsoft.com/win/xp">
+    <short-id>winxp</short-id>
+    <name>Microsoft Windows XP</name>
+    <version>5.1</version>
+    <vendor>Microsoft Corporation</vendor>
+    <family>winnt</family>
+    <distro>win</distro>
+
+    <resources arch="i686">
+      <minimum>
+        <n-cpus>1</n-cpus>
+        <cpu>300000000</cpu>
+        <ram>536870912</ram>
+        <storage>10737418240</storage>
+      </minimum>
+    </resources>
+
+    <devices>
+      <device id="http://pcisig.com/pci/8086/2415"/> <!-- ac97 -->
+      <device id="http://pcisig.com/pci/1234/1111"/> <!-- vga -->
+      <device id="http://pcisig.com/pci/8086/100e"/> <!-- e1000 -->
+    </devices>
+
+    <media arch="i686">
+      <url>https://example.invalid/winxp.iso</url>
+    </media>
+  </os>
+</libosinfo>
