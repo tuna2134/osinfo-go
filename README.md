@@ -5,7 +5,7 @@
 - osinfo-db の XML をそのまま入力にします（インストール済みの `/usr/share/osinfo` でも、osinfo-db の git チェックアウトでも可）
 - libosinfo と同じ継承ルールで OS 定義を解決します（`derives-from` / `clones` を辿り、`resources inherit="true"`、`devices` / `firmware` の `supported="false"` による無効化と再有効化に対応）
 - OS ごとの推奨リソース、ファームウェア（BIOS/EFI）、チップセット、対応デバイス（virtio-net、virtio-blk、qxl、ich9、xhci、virtio-rng、virtio-balloon など）からドメイン XML を組み立てます
-- XML の型定義には公式の [`libvirt.org/libvirt-go-xml`](https://pkg.go.dev/libvirt.org/libvirt-go-xml) を使用しています
+- XML の型定義には公式の [`libvirt.org/go/libvirtxml`](https://pkg.go.dev/libvirt.org/go/libvirtxml) を使用しています
 - 生成した XML は libvirt 公式の RNG スキーマ（`virt-xml-validate`）で検証するテストを同梱しています
 - VPS 管理プログラム向けに、インスタンスごとの名前 / UUID / MAC / ディスク / ネットワーク指定、`embed.FS` からの DB 読み込み、`DomainDefineXML` にそのまま渡せる XML 出力に対応しています
 
@@ -272,7 +272,7 @@ dom, err := conn.DomainDefineXML(ctx, string(document))
 ```go
 dom := profile.Domain()
 dom.Devices.Disks = append(dom.Devices.Disks, seedDisk())
-data, err := dom.Marshal() // libvirt.org/libvirt-go-xml
+data, err := dom.Marshal() // libvirt.org/go/libvirtxml
 ```
 
 - osinfo-db をバイナリに埋め込む場合は `LoadFS` を使います（`embed.FS` / `fstest.MapFS` / `os.DirFS` に対応）:
@@ -325,10 +325,10 @@ $ OSINFO_DB_DIR=$HOME/src/osinfo-db go test -run 'RealDatabase' -v ./...
 - 継承は libosinfo と同じく `derives-from` と `clones` のみを辿ります（`upgrades` は対象外）
 - osinfo-db に情報がないデバイスは「非対応」とみなしてフォールバックします（例: qxl の記載がない OS は vga）
 - EFI は libvirt のファームウェア自動選択（`<os firmware="efi">`）を使うため、libvirt 8.1 以降とファームウェア記述子（`/usr/share/qemu/firmware` など）が必要です
-- `libvirt.org/libvirt-go-xml` は v7.4.0（Go modules で取得できる最新版）を使用しています
+- `libvirt.org/go/libvirtxml` は v1.12010.0（libvirt 12.10 系、Go modules で取得できる最新版）を使用しています
 
 ## ライセンス
 
 - 本リポジトリのコード: MIT
-- 依存ライブラリ [`libvirt.org/libvirt-go-xml`](https://pkg.go.dev/libvirt.org/libvirt-go-xml): MIT
+- 依存ライブラリ [`libvirt.org/go/libvirtxml`](https://pkg.go.dev/libvirt.org/go/libvirtxml): MIT
 - osinfo-db のデータ: libosinfo プロジェクトのライセンス（LGPL-2.1+ / GPL-2.0+）。本リポジトリには同梱せず、`testdata/` にはテスト用の最小フィクスチャのみを含みます。

@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/tuna2134/osinfo-go/osinfo"
-	"libvirt.org/libvirt-go-xml"
+	"libvirt.org/go/libvirtxml"
 )
 
 // Domain renders the resolved profile as a libvirt domain.
@@ -138,6 +138,7 @@ func hyperVFeatures() *libvirtxml.DomainFeatureHyperV {
 		return &libvirtxml.DomainFeatureState{State: "on"}
 	}
 	return &libvirtxml.DomainFeatureHyperV{
+		Mode:    "custom",
 		Relaxed: on(),
 		VAPIC:   on(),
 		Spinlocks: &libvirtxml.DomainFeatureHyperVSpinlocks{
@@ -151,7 +152,7 @@ func hyperVFeatures() *libvirtxml.DomainFeatureHyperV {
 		Reset:           on(),
 		Frequencies:     on(),
 		ReEnlightenment: on(),
-		TLBFlush:        on(),
+		TLBFlush:        &libvirtxml.DomainFeatureHyperVTLBFlush{DomainFeatureState: libvirtxml.DomainFeatureState{State: "on"}},
 		IPI:             on(),
 	}
 }

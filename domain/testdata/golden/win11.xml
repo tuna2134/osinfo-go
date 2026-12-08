@@ -18,7 +18,7 @@
   <features>
     <acpi></acpi>
     <apic></apic>
-    <hyperv>
+    <hyperv mode="custom">
       <relaxed state="on"></relaxed>
       <vapic state="on"></vapic>
       <spinlocks state="on" retries="8191"></spinlocks>
