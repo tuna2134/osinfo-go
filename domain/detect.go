@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"osinfo-go/osinfo"
+	"github.com/tuna2134/osinfo-go/osinfo"
 )
 
 // isWindowsOS reports whether the OS is some flavour of Microsoft Windows.

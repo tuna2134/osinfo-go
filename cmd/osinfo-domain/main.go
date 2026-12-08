@@ -14,8 +14,8 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"osinfo-go/domain"
-	"osinfo-go/osinfo"
+	"github.com/tuna2134/osinfo-go/domain"
+	"github.com/tuna2134/osinfo-go/osinfo"
 )
 
 const version = "0.1.0"

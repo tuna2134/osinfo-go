@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/tuna2134/osinfo-go/osinfo"
 	"libvirt.org/libvirt-go-xml"
-	"osinfo-go/osinfo"
 )
 
 // Domain renders the resolved profile as a libvirt domain.

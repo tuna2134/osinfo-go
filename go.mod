@@ -1,4 +1,4 @@
-module osinfo-go
+module github.com/tuna2134/osinfo-go
 
 go 1.22
 

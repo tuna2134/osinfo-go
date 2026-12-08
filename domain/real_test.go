@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"osinfo-go/osinfo"
+	"github.com/tuna2134/osinfo-go/osinfo"
 )
 
 func realDB(t *testing.T) *osinfo.DB {

@@ -15,8 +15,8 @@ import (
 	"log"
 	"os"
 
-	"osinfo-go/domain"
-	"osinfo-go/osinfo"
+	"github.com/tuna2134/osinfo-go/domain"
+	"github.com/tuna2134/osinfo-go/osinfo"
 )
 
 type instance struct {

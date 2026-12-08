@@ -1,0 +1,7 @@
+<libosinfo version="0.0.1">
+  <!-- Test fixture derived from the libosinfo osinfo-db schema. -->
+  <device id="http://pcisig.com/pci/1af4/1000">
+    <name>virtio-net</name>
+    <class>net</class>
+  </device>
+</libosinfo>

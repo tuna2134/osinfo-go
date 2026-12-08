@@ -1,0 +1,7 @@
+<libosinfo version="0.0.1">
+  <!-- Test fixture derived from the libosinfo osinfo-db schema. -->
+  <device id="http://pcisig.com/pci/1b36/0004">
+    <name>qemu-xhci</name>
+    <class>controller.usb</class>
+  </device>
+</libosinfo>

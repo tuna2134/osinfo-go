@@ -21,8 +21,14 @@
 ## ビルドとインストール
 
 ```console
-$ make build                     # bin/osinfo-domain
-$ go install ./cmd/osinfo-domain  # $GOBIN に入れる場合
+$ make build                                    # bin/osinfo-domain
+$ go install ./cmd/osinfo-domain                # このチェックアウトから $GOBIN へ
+```
+
+モジュールパスは `github.com/tuna2134/osinfo-go` です。
+
+```console
+$ go get github.com/tuna2134/osinfo-go
 ```
 
 ## CLI の使い方

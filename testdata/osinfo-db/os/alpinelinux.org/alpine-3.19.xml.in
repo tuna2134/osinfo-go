@@ -1,0 +1,14 @@
+<libosinfo version="0.0.1">
+  <!-- Test fixture derived from the libosinfo osinfo-db schema. -->
+  <os id="http://alpinelinux.org/alpine/3.19">
+    <short-id>alpine3.19</short-id>
+    <name>Alpine Linux 3.19</name>
+    <version>3.19</version>
+    <vendor>Alpine Linux</vendor>
+    <family>linux</family>
+    <distro>alpine</distro>
+    <media arch="x86_64">
+      <url>https://example.invalid/alpine-3.19.iso</url>
+    </media>
+  </os>
+</libosinfo>

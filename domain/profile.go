@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"osinfo-go/osinfo"
+	"github.com/tuna2134/osinfo-go/osinfo"
 )
 
 const (
